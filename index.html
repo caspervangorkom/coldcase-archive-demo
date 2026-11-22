@@ -78,6 +78,11 @@
 #cc-archive-demo .badge.new{background:#E7A52B;color:#243B59;margin:0;position:absolute;top:12px;left:var(--space);right:auto;z-index:2;min-height:23px;padding:5px 9px;border-radius:4px;font-size:10px;letter-spacing:.5px;box-shadow:none}
 #cc-archive-demo .badge.update{background:#B8D94A;color:#192F55;margin:0;position:static;z-index:auto;min-height:23px;padding:4px 8px;border-radius:4px;font-size:10px;letter-spacing:.5px;box-shadow:none}
 #cc-archive-demo .badge.solved{background:#D71920;color:#fff;margin:0;position:absolute;top:12px;left:12px;z-index:3;min-height:25px;padding:6px 10px;border-radius:4px;font-size:11px;font-weight:900;letter-spacing:.7px;box-shadow:none}
+#cc-archive-demo .badge.update-photo{background:#B8D94A;color:#192F55;margin:0;position:absolute;top:12px;left:var(--space);right:auto;z-index:2;min-height:23px;padding:4px 8px;border-radius:4px;font-size:10px;letter-spacing:.5px;box-shadow:none}
+#cc-archive-demo .photo:has(.badge.solved) .badge.update-photo{top:42px}
+#cc-archive-demo .photo:has(.badge.solved):has(.badge.new) .badge.new{top:72px}
+#cc-archive-demo .photo:has(.badge.update-photo):not(:has(.badge.solved)) .badge.new{top:42px}
+
 #cc-archive-demo .photo:has(.badge.solved) .badge.new{top:42px}
 #cc-archive-demo .meta{font-size:16px;line-height:1.3;color:#4f5e6e;margin:0 0 11px}
 #cc-archive-demo .card-bottom{margin-top:auto;display:flex;align-items:center;justify-content:flex-start;gap:10px;border-top:1px solid #edf0f3;padding-top:12px;color:var(--navy);font-size:15px;font-weight:400;line-height:1.25}
@@ -323,8 +328,8 @@ function renderCards(){
  });
  $("cc-count").textContent=`${list.length} dossiers`;
  $("cc-grid").innerHTML=list.length?list.map(c=>`<a class="card" href="${esc(c.url)}">
-  <div class="photo"><img loading="lazy" decoding="async" src="${esc(c.image)}" alt="Dossierfoto bij ${esc(c.name)}" onerror="recoverDossierImage(this)">${isSolved(c)?'<span class="badge solved">OPGELOST</span>':""}${c.recentAdded?'<span class="badge new">NIEUW</span>':""}</div>
-  <div class="card-body"><div class="badge-row">${c.updated?'<span class="badge update">UPDATE</span>':""}<span class="badge ${catClass(c.category)}">${esc(c.category)}</span></div><h3 class="${c.name.length>43?"title-small":c.name.length>32?"title-medium":""}">${esc(c.name)}</h3><p class="meta">${esc(c.place)}</p>
+  <div class="photo"><img loading="lazy" decoding="async" src="${esc(c.image)}" alt="Dossierfoto bij ${esc(c.name)}" onerror="recoverDossierImage(this)">${isSolved(c)?'<span class="badge solved">OPGELOST</span>':""}${c.updated?'<span class="badge update-photo">UPDATE</span>':""}${c.recentAdded?'<span class="badge new">NIEUW</span>':""}</div>
+  <div class="card-body"><div class="badge-row"><span class="badge ${catClass(c.category)}">${esc(c.category)}</span></div><h3 class="${c.name.length>43?"title-small":c.name.length>32?"title-medium":""}">${esc(c.name)}</h3><p class="meta">${esc(c.place)}</p>
    <div class="card-bottom"><span class="cta">Bekijk dossier <span class="arrow" aria-hidden="true">»</span></span></div>
   </div></a>`).join(""):'<div class="empty">Geen dossiers gevonden.</div>';
  // Bij titels die op één regel passen, sluit de locatie directer aan.
