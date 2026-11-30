@@ -1,1 +1,42 @@
+name: Build demo from central cases.json
 
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out demo branch
+        uses: actions/checkout@v4
+        with:
+          ref: build-from-cases-json
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Download the single source of truth
+        run: |
+          curl --fail --location \
+            https://raw.githubusercontent.com/coldcasezaken/map/main/cases.json \
+            --output cases.json
+
+      - name: Generate demo HTML
+        run: python scripts/build_demo.py cases.json index.html
+
+      - name: Commit generated demo only when changed
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "No dossier changes; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Build demo from central cases.json"
+          git push origin HEAD:build-from-cases-json
