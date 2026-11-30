@@ -1,7 +1,11 @@
 name: Build demo from central cases.json
 
 "on":
-  workflow_dispatch: {}
+  push:
+    branches:
+      - build-from-cases-json
+    paths-ignore:
+      - index.html
 
 permissions:
   contents: write
