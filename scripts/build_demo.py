@@ -1,79 +1,151 @@
 #!/usr/bin/env python3
-import html, json, re, sys
-from pathlib import Path
+"""Generate the demo's data and crawlable dossier links from the canonical cases.json.
 
-def esc(v):
-    return html.escape("" if v is None else str(v), quote=True)
+Usage:
+    python scripts/build_demo.py cases.json index.html
+
+This script does not maintain a second dossier dataset. It replaces only the
+existing JavaScript data declaration and inserts real dossier anchors into the
+initial HTML. The existing CSS is left byte-for-byte unchanged.
+"""
+import html
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.parse import urlparse
+
+
+def esc(value):
+    return html.escape("" if value is None else str(value), quote=True)
+
 
 def load_cases(path):
     raw = json.loads(Path(path).read_text(encoding="utf-8"))
     if isinstance(raw, dict):
         raw = raw.get("cases", raw.get("records", []))
     if not isinstance(raw, list):
-        raise ValueError("cases.json must contain an array")
-    out, seen = [], set()
-    for i, item in enumerate(raw, 1):
-        cid = str(item.get("id") or "").strip()
+        raise ValueError("cases.json must contain a JSON array (or cases/records array)")
+
+    cases = []
+    seen_ids = set()
+    for number, item in enumerate(raw, 1):
+        if not isinstance(item, dict):
+            raise ValueError(f"Record {number} is not an object")
+
+        case_id = str(item.get("id") or "").strip()
         title = str(item.get("title") or "").strip()
         link = str(item.get("link") or "").strip()
-        if not cid or cid in seen:
-            raise ValueError(f"Missing or duplicate id at record {i}: {cid}")
+
+        if not case_id:
+            raise ValueError(f"Record {number} has no id")
+        if case_id in seen_ids:
+            raise ValueError(f"Duplicate dossier id: {case_id}")
         if not title:
-            raise ValueError(f"Missing title for {cid}")
-        if not re.match(r"^https://www\.coldcasezaken\.nl/", link):
-            raise ValueError(f"Unexpected dossier URL for {cid}: {link!r}")
-        seen.add(cid)
-        out.append({
-            "name": title, "place": str(item.get("geoPlace") or "").strip(),
+            raise ValueError(f"Record {case_id} has no title")
+
+        # Validate the host and scheme, but preserve the original URL exactly.
+        parsed = urlparse(link)
+        if parsed.scheme not in ("http", "https") or parsed.hostname not in (
+            "coldcasezaken.nl", "www.coldcasezaken.nl"
+        ):
+            raise ValueError(f"Unexpected dossier URL for {case_id}: {link!r}")
+
+        seen_ids.add(case_id)
+        cases.append({
+            "name": title,
+            "place": str(item.get("geoPlace") or "").strip(),
             "year": item.get("year") if item.get("year") not in ("", None) else None,
             "category": str(item.get("category") or "Overige").strip(),
-            "url": link, "image": str(item.get("image") or "").strip(), "id": cid
+            "url": link,  # Keep the source URL exactly as supplied.
+            "image": str(item.get("image") or "").strip(),
+            "id": case_id,
         })
-    return out
+    return cases
 
-def cards(cases):
-    result = []
-    for c in cases:
-        photo = (f'<div class="photo"><img loading="lazy" decoding="async" src="{esc(c["image"])}" alt="Dossierfoto bij {esc(c["name"])}"></div>'
-                 if c["image"] else '<div class="photo" aria-hidden="true"></div>')
-        year = f' · {esc(c["year"])}' if c["year"] is not None else ""
-        cat = c["category"].lower().replace(" ", "-")
-        result.append(
-            f'<a class="card" href="{esc(c["url"])}">{photo}<div class="card-body">'
-            f'<div class="badge-row"><span class="badge {esc(cat)}">{esc(c["category"])}</span></div>'
-            f'<h3>{esc(c["name"])}</h3><p class="meta">{esc(c["place"])}{year}</p>'
-            f'<div class="card-bottom"><span class="cta">Bekijk dossier <span class="arrow" aria-hidden="true">»</span></span></div>'
+
+def make_cards(cases):
+    cards = []
+    for case in cases:
+        if case["image"]:
+            photo = (
+                f'<div class="photo"><img loading="lazy" decoding="async" '
+                f'src="{esc(case["image"])}" '
+                f'alt="Dossierfoto bij {esc(case["name"])}"></div>'
+            )
+        else:
+            photo = '<div class="photo" aria-hidden="true"></div>'
+
+        year = f' · {esc(case["year"])}' if case["year"] is not None else ""
+        category_class = case["category"].lower().replace(" ", "-")
+        cards.append(
+            f'<a class="card" href="{esc(case["url"])}">'
+            f'{photo}<div class="card-body">'
+            f'<div class="badge-row"><span class="badge {esc(category_class)}">'
+            f'{esc(case["category"])}</span></div>'
+            f'<h3>{esc(case["name"])}</h3>'
+            f'<p class="meta">{esc(case["place"])}{year}</p>'
+            f'<div class="card-bottom"><span class="cta">Bekijk dossier '
+            f'<span class="arrow" aria-hidden="true">»</span></span></div>'
             f'</div></a>'
         )
-    return "\n".join(result)
+    return "\n".join(cards)
+
 
 def main():
     if len(sys.argv) != 3:
         raise SystemExit("Usage: build_demo.py cases.json index.html")
-    data = load_cases(sys.argv[1])
-    path = Path(sys.argv[2])
-    source = path.read_text(encoding="utf-8")
-    jsdata = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    source, n = re.subn(r"const cases=\[.*?\];", "const cases=" + jsdata + ";", source, count=1, flags=re.S)
-    if n != 1:
-        raise SystemExit("Could not find const cases=[...]")
-    empty = '<div class="grid" id="cc-grid"></div>'
-    if empty not in source:
-        raise SystemExit("Could not find empty cc-grid")
-    source = source.replace(empty, '<div class="grid" id="cc-grid">\n' + cards(data) + '\n</div>', 1)
-    source, n = re.subn(r'<strong id="cc-count">.*?</strong>',
-                        f'<strong id="cc-count">{len(data)} dossiers</strong>', source, count=1)
-    if n != 1:
-        raise SystemExit("Could not update dossier count")
+
+    cases = load_cases(sys.argv[1])
+    index_path = Path(sys.argv[2])
+    source = index_path.read_text(encoding="utf-8")
+
+    # Replace only the inline JavaScript data array.
+    data_json = json.dumps(cases, ensure_ascii=False, separators=(",", ":"))
+    source, count = re.subn(
+        r"const cases=\[.*?\];",
+        lambda _match: "const cases=" + data_json + ";",
+        source,
+        count=1,
+        flags=re.S,
+    )
+    if count != 1:
+        raise SystemExit("Could not find the existing const cases=[...] declaration")
+
+    # Insert crawlable links into the initial HTML response.
+    empty_grid = '<div class="grid" id="cc-grid"></div>'
+    if empty_grid not in source:
+        raise SystemExit("Could not find the existing empty cc-grid container")
+    source = source.replace(
+        empty_grid,
+        '<div class="grid" id="cc-grid">\n' + make_cards(cases) + '\n</div>',
+        1,
+    )
+
+    source, count = re.subn(
+        r'<strong id="cc-count">.*?</strong>',
+        f'<strong id="cc-count">{len(cases)} dossiers</strong>',
+        source,
+        count=1,
+    )
+    if count != 1:
+        raise SystemExit("Could not update the existing dossier count")
+
     source = source.replace(
         '<span id="cc-result-note">40 echte dossiers · 10 per categorie</span>',
-        '<span id="cc-result-note">Dossiers uit het centrale dossierbestand</span>', 1)
+        '<span id="cc-result-note">Dossiers uit het centrale dossierbestand</span>',
+        1,
+    )
+
+    # Keep records without a year in the dossier list, but not in decade charts.
     source = source.replace(
         'const rows=cases.filter(c=>Number(c.year)<=2026&&(!category||c.category===category));',
-        'const rows=cases.filter(c=>c.year!==null&&c.year!==""&&Number.isFinite(Number(c.year))&&Number(c.year)<=2026&&(!category||c.category===category));')
-    path.write_text(source, encoding="utf-8")
-    print(f"Built {len(data)} dossiers into {path}")
+        'const rows=cases.filter(c=>c.year!==null&&c.year!==""&&Number.isFinite(Number(c.year))&&Number(c.year)<=2026&&(!category||c.category===category));',
+    )
+
+    index_path.write_text(source, encoding="utf-8")
+    print(f"Built {len(cases)} dossiers into {index_path}")
+
 
 if __name__ == "__main__":
     main()
-
