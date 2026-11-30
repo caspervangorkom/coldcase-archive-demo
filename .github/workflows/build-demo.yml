@@ -1,7 +1,7 @@
 name: Build demo from central cases.json
 
-on:
-  workflow_dispatch:
+"on":
+  workflow_dispatch: {}
 
 permissions:
   contents: write
@@ -9,6 +9,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Check out demo branch
         uses: actions/checkout@v4
@@ -20,21 +21,22 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Download the single source of truth
+      - name: Download the central cases.json
         run: |
           curl --fail --location \
             https://raw.githubusercontent.com/coldcasezaken/map/main/cases.json \
             --output cases.json
 
-      - name: Generate demo HTML
+      - name: Build the demo HTML
         run: python scripts/build_demo.py cases.json index.html
 
-      - name: Commit generated demo only when changed
+      - name: Commit generated HTML if it changed
         run: |
           if git diff --quiet -- index.html; then
             echo "No dossier changes; nothing to commit."
             exit 0
           fi
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
