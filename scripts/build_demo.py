@@ -74,7 +74,7 @@ def make_cards(cases):
                 f'alt="Dossierfoto bij {esc(case["name"])}"></div>'
             )
         else:
-            photo = '<div class="photo" aria-hidden="true"></div>'
+            photo = '<div class="photo" aria-hidden="true"><div class="photo-placeholder" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;color:#68778a;text-align:center;font-size:13px;background:#EEF1F4">Geen foto</div></div>'
 
         year = f' · {esc(case["year"])}' if case["year"] is not None else ""
         category_class = case["category"].lower().replace(" ", "-")
