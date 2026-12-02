@@ -138,6 +138,22 @@ def main():
     if cta_count != 1:
         raise SystemExit("Could not find the dynamic dossier button label")
 
+    # Keep the no-photo placeholder when JavaScript redraws cards.
+    source, photo_count = re.subn(
+        r'<div class="photo"><img loading="lazy" decoding="async" src="\$\{esc\(c\.image\)\}" alt="Dossierfoto bij \$\{esc\(c\.name\)\}" onerror="recoverDossierImage\(this\)">',
+        '<div class="photo">${c.image ? `<img loading="lazy" decoding="async" src="${esc(c.image)}" alt="Dossierfoto bij ${esc(c.name)}" onerror="recoverDossierImage(this)">` : `<div class="photo-placeholder" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;color:#68778a;text-align:center;font-size:13px;background:#EEF1F4">Geen foto</div>`}',
+        source,
+        count=1,
+    )
+    if photo_count != 1:
+        raise SystemExit("Could not find the dynamic dossier photo")
+
+    # Use the same wording if an image URL exists but the image cannot load.
+    source = source.replace(
+        'placeholder.textContent="Foto niet beschikbaar";',
+        'placeholder.textContent="Geen foto";',
+    )
+
     source, count = re.subn(
         r'<strong id="cc-count">.*?</strong>',
         f'<strong id="cc-count">{len(cases)} dossiers</strong>',
