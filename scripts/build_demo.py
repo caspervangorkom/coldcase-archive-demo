@@ -78,6 +78,9 @@ def make_cards(cases):
 
         year = f' · {esc(case["year"])}' if case["year"] is not None else ""
         category_class = case["category"].lower().replace(" ", "-")
+        cta_label = ("Geef een tip" if case["url"].rstrip("/") ==
+                     "https://www.coldcasezaken.nl/zaak-zonder-dossier"
+                     else "Bekijk dossier")
         cards.append(
             f'<a class="card" href="{esc(case["url"])}">'
             f'{photo}<div class="card-body">'
@@ -85,7 +88,7 @@ def make_cards(cases):
             f'{esc(case["category"])}</span></div>'
             f'<h3>{esc(case["name"])}</h3>'
             f'<p class="meta">{esc(case["place"])}{year}</p>'
-            f'<div class="card-bottom"><span class="cta">Bekijk dossier '
+            f'<div class="card-bottom"><span class="cta">{cta_label} '
             f'<span class="arrow" aria-hidden="true">»</span></span></div>'
             f'</div></a>'
         )
