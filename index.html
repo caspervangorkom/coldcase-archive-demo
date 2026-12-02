@@ -762,10 +762,8 @@ function renderCards(){
  $("cc-count").textContent=`${list.length} dossiers`;
  $("cc-grid").innerHTML=list.length?list.map(c=>`<a class="card" href="${esc(c.url)}">
   <div class="photo"><img loading="lazy" decoding="async" src="${esc(c.image)}" alt="Dossierfoto bij ${esc(c.name)}" onerror="recoverDossierImage(this)">${isSolved(c)?'<span class="badge solved">OPGELOST</span>':""}${c.updated?'<span class="badge update-photo">UPDATE</span>':""}${c.recentAdded?'<span class="badge new">NIEUW</span>':""}</div>
-  <div class="card-body"><div class="badge-row"><span class="badge ${catClass(c.category)}">${esc(c.category)}</span></div><h3 class="${c.name.length>43?"title-small":c.name.length>32?"title-medium":""}">${esc(c.name)}</h3><p class="meta">${esc(c.place)}</p>
-   <div class="card-bottom"><span class="cta">Bekijk dossier <span class="arrow" aria-hidden="true">»</span></span></div>
-  </div></a>`).join(""):'<div class="empty">Geen dossiers gevonden.</div>';
- // Bij titels die op één regel passen, sluit de locatie directer aan.
+  <div class="photo">${c.image ? `<img loading="lazy" decoding="async" src="${esc(c.image)}" alt="Dossierfoto bij ${esc(c.name)}" onerror="recoverDossierImage(this)">` : `<div class="photo-placeholder" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;color:#68778a;text-align:center;font-size:13px;background:#EEF1F4">Geen foto</div>`}${isSolved(c)?'<span class="badge solved">OPGELOST</span>':""}${c.updated?'<span class="badge update-photo">UPDATE</span>':""}${c.recentAdded?'<span class="badge new">NIEUW</span>':""}</div>   <div class="card-bottom"><span class="cta">Bekijk dossier <span class="arrow" aria-hidden="true">»</span></span></div>
+  <div class="card-bottom"><span class="cta">${c.url.replace(/\/+$/, "") === "https://www.coldcasezaken.nl/zaak-zonder-dossier" ? "Geef een tip" : "Bekijk dossier"} <span class="arrow" aria-hidden="true">»</span></span></div> // Bij titels die op één regel passen, sluit de locatie directer aan.
  $("cc-grid").querySelectorAll(".card h3").forEach(title=>{
   const range=document.createRange();
   range.selectNodeContents(title);
