@@ -28,7 +28,7 @@ jobs:
       - name: Download the central cases.json
         run: |
           curl --fail --location \
-            https://raw.githubusercontent.com/coldcasezaken/map/main/cases.json \
+            https://raw.githubusercontent.com/coldcasezaken/map/opschonen-dubbele-zaken/cases.json \
             --output cases.json
 
       - name: Build the demo HTML
