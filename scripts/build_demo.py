@@ -85,8 +85,7 @@ def make_cards(cases):
             f'{esc(case["category"])}</span></div>'
             f'<h3>{esc(case["name"])}</h3>'
             f'<p class="meta">{esc(case["place"])}{year}</p>'
-            f'<div class="card-bottom"><span class="cta">Bekijk dossier '
-            f'<span class="arrow" aria-hidden="true">»</span></span></div>'
+            f'<div class="card-bottom"><span class="cta">{"Geef een tip" if case["url"].rstrip("/") == "https://www.coldcasezaken.nl/zaak-zonder-dossier" else "Bekijk dossier"} '            f'<span class="arrow" aria-hidden="true">»</span></span></div>'
             f'</div></a>'
         )
     return "\n".join(cards)
