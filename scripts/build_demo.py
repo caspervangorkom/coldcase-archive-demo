@@ -112,14 +112,16 @@ def main():
         raise SystemExit("Could not find the existing const cases=[...] declaration")
 
     # Insert crawlable links into the initial HTML response.
-    empty_grid = '<div class="grid" id="cc-grid"></div>'
-    if empty_grid not in source:
-        raise SystemExit("Could not find the existing empty cc-grid container")
-    source = source.replace(
-        empty_grid,
-        '<div class="grid" id="cc-grid">\n' + make_cards(cases) + '\n</div>',
-        1,
+        grid_pattern = r'<div class="grid" id="cc-grid">.*?</div>\s*</div>'
+    source, count = re.subn(
+        grid_pattern,
+            '<div class="grid" id="cc-grid">\n' + make_cards(cases) + '\n</div>\n</div>',
+        source,
+        count=1,
+        flags=re.S,
     )
+    if count != 1:
+        raise SystemExit("Could not find the existing cc-grid container")
 
     source, count = re.subn(
         r'<strong id="cc-count">.*?</strong>',
