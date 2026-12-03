@@ -74,13 +74,10 @@ def make_cards(cases):
                 f'alt="Dossierfoto bij {esc(case["name"])}"></div>'
             )
         else:
-            photo = '<div class="photo" aria-hidden="true"><div class="photo-placeholder" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;color:#68778a;text-align:center;font-size:13px;background:#EEF1F4">Geen foto</div></div>'
+            photo = '<div class="photo" aria-hidden="true"></div>'
 
         year = f' · {esc(case["year"])}' if case["year"] is not None else ""
         category_class = case["category"].lower().replace(" ", "-")
-        cta_label = ("Geef een tip" if case["url"].rstrip("/") ==
-                     "https://www.coldcasezaken.nl/zaak-zonder-dossier"
-                     else "Bekijk dossier")
         cards.append(
             f'<a class="card" href="{esc(case["url"])}">'
             f'{photo}<div class="card-body">'
@@ -88,7 +85,7 @@ def make_cards(cases):
             f'{esc(case["category"])}</span></div>'
             f'<h3>{esc(case["name"])}</h3>'
             f'<p class="meta">{esc(case["place"])}{year}</p>'
-            f'<div class="card-bottom"><span class="cta">{cta_label} '
+            f'<div class="card-bottom"><span class="cta">Bekijk dossier '
             f'<span class="arrow" aria-hidden="true">»</span></span></div>'
             f'</div></a>'
         )
@@ -115,43 +112,14 @@ def main():
     if count != 1:
         raise SystemExit("Could not find the existing const cases=[...] declaration")
 
-    # Replace the existing server-rendered cards in the initial HTML response.
-    # The current index.html already contains cards, so it is not an empty grid.
-    grid_pattern = r'(<div class="grid" id="cc-grid">).*?(\n</div>\n</div>\n<script>)'
-    source, grid_count = re.subn(
-        grid_pattern,
-        lambda match: match.group(1) + "\n" + make_cards(cases) + match.group(2),
-        source,
-        count=1,
-        flags=re.S,
-    )
-    if grid_count != 1:
-        raise SystemExit("Could not find the existing cc-grid container and its closing tags")
-
-    # Keep the tip wording when JavaScript redraws cards after filtering or sorting.
-    source, cta_count = re.subn(
-        r'<div class="card-bottom"><span class="cta">Bekijk dossier <span class="arrow"',
-        '<div class="card-bottom"><span class="cta">${c.url.replace(/\\/+$/, "") === "https://www.coldcasezaken.nl/zaak-zonder-dossier" ? "Geef een tip" : "Bekijk dossier"} <span class="arrow"',
-        source,
-        count=1,
-    )
-    if cta_count != 1:
-        raise SystemExit("Could not find the dynamic dossier button label")
-
-    # Keep the no-photo placeholder when JavaScript redraws cards.
-    source, photo_count = re.subn(
-        r'<div class="photo"><img loading="lazy" decoding="async" src="\$\{esc\(c\.image\)\}" alt="Dossierfoto bij \$\{esc\(c\.name\)\}" onerror="recoverDossierImage\(this\)">',
-        '<div class="photo">${c.image ? `<img loading="lazy" decoding="async" src="${esc(c.image)}" alt="Dossierfoto bij ${esc(c.name)}" onerror="recoverDossierImage(this)">` : `<div class="photo-placeholder" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;color:#68778a;text-align:center;font-size:13px;background:#EEF1F4">Geen foto</div>`}',
-        source,
-        count=1,
-    )
-    if photo_count != 1:
-        raise SystemExit("Could not find the dynamic dossier photo")
-
-    # Use the same wording if an image URL exists but the image cannot load.
+    # Insert crawlable links into the initial HTML response.
+    empty_grid = '<div class="grid" id="cc-grid"></div>'
+    if empty_grid not in source:
+        raise SystemExit("Could not find the existing empty cc-grid container")
     source = source.replace(
-        'placeholder.textContent="Foto niet beschikbaar";',
-        'placeholder.textContent="Geen foto";',
+        empty_grid,
+        '<div class="grid" id="cc-grid">\n' + make_cards(cases) + '\n</div>',
+        1,
     )
 
     source, count = re.subn(
