@@ -711,14 +711,13 @@ function showMissingImage(img){
   photo.insertBefore(placeholder,img);
  }
 }
+
 function renderCards(){
  const q=$("cc-search").value.trim().toLowerCase(),dec=$("cc-decade").value;
  const status=$("cc-status").value;
  let list=cases.filter(c=>(!q||(c.name+" "+c.place+" "+c.year).toLowerCase().includes(q))&&(!$("cc-type").value||c.category===$("cc-type").value)&&(!dec||(c.year>=Number(dec)&&c.year<Number(dec)+10))&&(!selectedYear||String(c.year)===selectedYear)&&(!status||(status==="solved"&&isSolved(c))||(status==="updated"&&c.updated)||(status==="added"&&c.recentAdded)));
  const s=$("cc-sort").value;
  const collator=new Intl.Collator("nl",{sensitivity:"base",numeric:true});
- // Sorteer op achternaam waar een persoonsnaam herkenbaar is. Bij onbekende
- // personen of niet-persoonszaken wordt de opgeschoonde dossiernaam gebruikt.
  const sortName=value=>String(value||"")
   .replace(/^de moord op\s+/i,"")
   .replace(/^de vermissing van\s+/i,"")
@@ -745,7 +744,6 @@ function renderCards(){
  const compareAdded=(a,b)=>{
   const da=validISODate(a.addedAt);
   const db=validISODate(b.addedAt);
-  // Onbekende datums blijven bij beide richtingen onderaan staan.
   if(!da&&!db) return compareYear(a,b)||compareName(a,b);
   if(!da) return 1;
   if(!db) return -1;
@@ -763,7 +761,9 @@ function renderCards(){
  $("cc-grid").innerHTML=list.length?list.map(c=>`<a class="card" href="${esc(c.url)}">
   <div class="photo"><img loading="lazy" decoding="async" src="${esc(c.image)}" alt="Dossierfoto bij ${esc(c.name)}" onerror="recoverDossierImage(this)">${isSolved(c)?'<span class="badge solved">OPGELOST</span>':""}${c.updated?'<span class="badge update-photo">UPDATE</span>':""}${c.recentAdded?'<span class="badge new">NIEUW</span>':""}</div>
   <div class="card-body"><div class="badge-row"><span class="badge ${catClass(c.category)}">${esc(c.category)}</span></div><h3 class="${c.name.length>43?"title-small":c.name.length>32?"title-medium":""}">${esc(c.name)}</h3><p class="meta">${esc(c.place)}</p>
-  <div class="card-bottom"><span class="cta">${c.url.replace(/\/+$/, "") === "https://www.coldcasezaken.nl/zaak-zonder-dossier" ? "Geef een tip" : "Bekijk dossier"} <span class="arrow" aria-hidden="true">»</span></span></div></a> $("cc-grid").querySelectorAll(".card h3").forEach(title=>{
+  <div class="card-bottom"><span class="cta">${c.url.replace(/\/+$/, "") === "https://www.coldcasezaken.nl/zaak-zonder-dossier" ? "Geef een tip" : "Bekijk dossier"} <span class="arrow" aria-hidden="true">»</span></span></div>
+  </div></a>`).join(""):'<div class="empty">Geen dossiers gevonden.</div>';
+ $("cc-grid").querySelectorAll(".card h3").forEach(title=>{
   const range=document.createRange();
   range.selectNodeContents(title);
   const textHeight=range.getBoundingClientRect().height;
