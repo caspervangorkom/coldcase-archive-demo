@@ -22,6 +22,7 @@ DEMO_STATUSES = {
     "duncan-zwakke": "update",
     "antoinette-bont-1995-geen-sitedossier": "update",
     "louis-van-dam-demo": "update",
+    "yoran-krol": "gesloten",
 }
 
 DEMO_EXTRA_CASES = [
@@ -261,10 +262,10 @@ def update_index(source, cases):
  letter-spacing:.5px;text-transform:uppercase;
  box-shadow:none;
 }
-#cc-archive-demo .status-badge.solved{background:#D71920}
+#cc-archive-demo .status-badge.solved{background:#17365D}
 #cc-archive-demo .status-badge.closed{background:#E07824}
-#cc-archive-demo .status-badge.update{background:#168C83}
-#cc-archive-demo .status-badge.new{background:#315FB5}
+#cc-archive-demo .status-badge.update{background:#9C5B00}
+#cc-archive-demo .status-badge.new{background:#6741A5}
 """
 
     source = replace_once(
