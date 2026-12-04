@@ -673,29 +673,8 @@ function renderChart(){
   selectedYear="";renderChart();renderCards();
  }));
 }
-
-async function recoverDossierImage(img){
- if(img.dataset.retried==="1") return;
- img.dataset.retried="1";
- const card=img.closest(".card");
- const dossierUrl=card?.getAttribute("href");
- if(!dossierUrl) return showMissingImage(img);
- try{
-  const response=await fetch(dossierUrl,{credentials:"same-origin"});
-  if(!response.ok) throw new Error("Dossierpagina niet bereikbaar");
-  const html=await response.text();
-  const doc=new DOMParser().parseFromString(html,"text/html");
-  const candidates=[...doc.querySelectorAll('a[href*="primary.jwwb.nl"], img[src*="primary.jwwb.nl"], source[srcset*="primary.jwwb.nl"]')];
-  let found="";
-  for(const el of candidates){
-   const raw=el.getAttribute("href")||el.getAttribute("src")||(el.getAttribute("srcset")||"").split(",")[0].trim().split(" ")[0];
-   if(raw && /\.(?:jpe?g|png|webp)(?:[?#]|$)/i.test(raw)){
-    found=new URL(raw,dossierUrl).href; break;
-   }
-  }
-  if(!found) throw new Error("Geen dossierfoto gevonden");
-  img.src=found;
- }catch(e){showMissingImage(img);}
+function recoverDossierImage(img){
+ showMissingImage(img);
 }
 function showMissingImage(img){
  const photo=img.closest(".photo");
