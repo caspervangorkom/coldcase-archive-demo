@@ -1,6 +1,7 @@
-name: Build demo from central cases.json
 
-"on":
+name: Build Alle Cold Cases
+
+on:
   push:
     branches:
       - build-from-cases-json
@@ -25,14 +26,8 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Download the central cases.json
-        run: |
-          curl --fail --location \
-            https://raw.githubusercontent.com/coldcasezaken/map/opschonen-dubbele-zaken/cases.json \
-            --output cases.json
-
-      - name: Build the demo HTML
-        run: python scripts/build_demo.py cases.json index.html
+      - name: Build the Alle Cold Cases page
+        run: python scripts/build_demo.py alle-coldcasezaken.json index.html
 
       - name: Commit generated HTML if it changed
         run: |
@@ -40,9 +35,8 @@ jobs:
             echo "No dossier changes; nothing to commit."
             exit 0
           fi
-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
-          git commit -m "Build demo from central cases.json"
+          git commit -m "Build Alle Cold Cases from JSON"
           git push origin HEAD:build-from-cases-json
