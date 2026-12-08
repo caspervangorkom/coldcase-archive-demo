@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the Coldcasezaken demo from canonical cases.json.
+"""Build the Alle Cold Cases page from alle-coldcasezaken.json.
 
-Demo-only status labels are added here. The canonical cases.json is never changed.
-Usage: python scripts/build_demo.py cases.json index.html
+The JSON file is the sole source for dossier data, categories and statuses.
+Usage: python scripts/build_demo.py alle-coldcasezaken.json index.html
 """
 import html
 import json
@@ -11,31 +11,20 @@ import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
-DEMO_STATUSES = {
-    "tania-van-kerkhoven": "opgelost",
-    "jakob-johan-de-bruijn": "gesloten",
-    "sjef-leukel": "update",
-    "pablo-hermeler": "update",
-    "duncan-zwakke": "update",
-    "antoinette-bont-1995-geen-sitedossier": "update",
-    "louis-van-dam-demo": "update",
-    "yoran-krol": "gesloten",
-}
-
-DEMO_EXTRA_CASES = [{
-    "name": "De moord op Louis 'Loek' van Dam 1992",
-    "place": "Den Haag",
-    "year": 1992,
-    "category": "Moord",
-    "url": "https://www.coldcasezaken.nl/louis-van-dam",
-    "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/1-1.png",
-    "id": "louis-van-dam-demo",
-    "status": "update",
-}]
+ALLOWED_HOSTS = {"coldcasezaken.nl", "www.coldcasezaken.nl"}
 
 
 def esc(value):
     return html.escape("" if value is None else str(value), quote=True)
+
+
+def category_css_class(category):
+    return {
+        "Moord": "moord",
+        "Vermissing": "vermissing",
+        "Onbekende doden": "onbekend",
+        "Overige": "overige",
+    }.get(category, "overige")
 
 
 def status_badges(case):
@@ -45,7 +34,7 @@ def status_badges(case):
         "update": ("update", "UPDATE"),
         "nieuw": ("new", "NIEUW"),
     }
-    status = case.get("status", "")
+    status = str(case.get("status") or "").strip().lower()
     if status not in labels:
         return ""
     css_class, label = labels[status]
@@ -53,65 +42,69 @@ def status_badges(case):
 
 
 def load_cases(path):
-    raw = json.loads(Path(path).read_text(encoding="utf-8"))
-    if isinstance(raw, dict):
-        raw = raw.get("cases", raw.get("records", []))
-    if not isinstance(raw, list):
-        raise ValueError("cases.json must contain a JSON array")
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not isinstance(data.get("cases"), list):
+        raise ValueError("alle-coldcasezaken.json moet een object met een cases-array bevatten")
 
     cases, seen_ids = [], set()
-    for number, item in enumerate(raw, 1):
+    for number, item in enumerate(data["cases"], 1):
         if not isinstance(item, dict):
-            raise ValueError(f"Record {number} is not an object")
+            raise ValueError(f"Record {number} is geen object")
+        if item.get("active") is False:
+            continue
         case_id = str(item.get("id") or "").strip()
-        title = str(item.get("title") or "").strip()
-        link = str(item.get("link") or "").strip()
+        name = str(item.get("name") or "").strip()
+        url = str(item.get("url") or "").strip()
         if not case_id:
-            raise ValueError(f"Record {number} has no id")
+            raise ValueError(f"Record {number} heeft geen id")
         if case_id in seen_ids:
-            raise ValueError(f"Duplicate dossier id: {case_id}")
-        if not title:
-            raise ValueError(f"Record {case_id} has no title")
-        parsed = urlparse(link)
-        if parsed.scheme not in ("http", "https") or parsed.hostname not in (
-            "coldcasezaken.nl", "www.coldcasezaken.nl"
-        ):
-            raise ValueError(f"Unexpected dossier URL for {case_id}: {link!r}")
-        seen_ids.add(case_id)
+            raise ValueError(f"Dubbel dossier-id: {case_id}")
+        if not name:
+            raise ValueError(f"Dossier {case_id} heeft geen naam")
+        parsed = urlparse(url)
+        if parsed.scheme not in ("http", "https") or parsed.hostname not in ALLOWED_HOSTS:
+            raise ValueError(f"Ongeldige dossierlink voor {case_id}: {url!r}")
+        category = str(item.get("category") or "Overige").strip()
+        if category not in {"Moord", "Vermissing", "Onbekende doden", "Overige"}:
+            raise ValueError(f"Onbekende categorie voor {case_id}: {category!r}")
+        year = item.get("year")
+        if year in ("", None):
+            year = None
+        elif not isinstance(year, (int, float)):
+            raise ValueError(f"Ongeldig jaartal voor {case_id}: {year!r}")
         cases.append({
-            "name": title,
-            "place": str(item.get("geoPlace") or "").strip(),
-            "year": item.get("year") if item.get("year") not in ("", None) else None,
-            "category": str(item.get("category") or "Overige").strip(),
-            "url": link,
-            "image": str(item.get("image") or "").strip(),
             "id": case_id,
-            "status": DEMO_STATUSES.get(case_id, ""),
+            "name": name,
+            "place": str(item.get("place") or "").strip(),
+            "year": year,
+            "category": category,
+            "image": str(item.get("image") or "").strip(),
+            "url": url,
+            "status": str(item.get("status") or "").strip().lower(),
         })
-    for extra in DEMO_EXTRA_CASES:
-        if extra["id"] not in seen_ids:
-            cases.append(extra.copy())
-            seen_ids.add(extra["id"])
+        seen_ids.add(case_id)
+    if not cases:
+        raise ValueError("Geen actieve dossiers gevonden")
     return cases
 
 
 def make_cards(cases):
     cards = []
     for case in cases:
+        badges = status_badges(case)
         if case["image"]:
             photo = (
                 f'<div class="photo"><img loading="lazy" decoding="async" '
                 f'src="{esc(case["image"])}" alt="Dossierfoto bij {esc(case["name"])}">'
-                f'{status_badges(case)}</div>'
+                f'{badges}</div>'
             )
         else:
-            photo = f'<div class="photo" aria-hidden="true">{status_badges(case)}</div>'
+            photo = f'<div class="photo" aria-hidden="true">{badges}</div>'
         year = f' · {esc(case["year"])}' if case["year"] is not None else ""
-        category_class = case["category"].lower().replace(" ", "-")
         cta = "Geef een tip" if case["url"].rstrip("/") == "https://www.coldcasezaken.nl/zaak-zonder-dossier" else "Bekijk dossier"
         cards.append(
             f'<a class="card" href="{esc(case["url"])}">{photo}<div class="card-body">'
-            f'<div class="badge-row"><span class="badge {esc(category_class)}">{esc(case["category"])}</span></div>'
+            f'<div class="badge-row"><span class="badge {category_css_class(case["category"])}">{esc(case["category"])}</span></div>'
             f'<h3>{esc(case["name"])}</h3><p class="meta">{esc(case["place"])}{year}</p>'
             f'<div class="card-bottom"><span class="cta">{cta} <span class="arrow" aria-hidden="true">»</span></span></div>'
             f'</div></a>'
@@ -119,47 +112,33 @@ def make_cards(cases):
     return "\n".join(cards)
 
 
-def replace_once(source, old, new, description):
-    count = source.count(old)
-    if count != 1:
-        raise SystemExit(f"Expected exactly one occurrence of {description}; found {count}. No index.html changes were written.")
-    return source.replace(old, new, 1)
-
-
 def update_index(source, cases):
     data_json = json.dumps(cases, ensure_ascii=False, separators=(",", ":"))
     source, count = re.subn(
-        r"const cases=\[.*?\];", lambda _m: "const cases=" + data_json + ";",
+        r"const cases=\[.*?\];",
+        lambda _m: "const cases=" + data_json + ";",
         source, count=1, flags=re.S,
     )
     if count != 1:
-        raise SystemExit("Could not find the existing const cases declaration")
+        raise SystemExit("Bestaande const cases-declaratie niet gevonden")
 
     grid_pattern = r'<div class="grid" id="cc-grid">.*?(?=\n</div>\n</div>\n<script>)'
     source, count = re.subn(
-        grid_pattern, lambda _m: '<div class="grid" id="cc-grid">\n' + make_cards(cases),
+        grid_pattern,
+        lambda _m: '<div class="grid" id="cc-grid">\n' + make_cards(cases),
         source, count=1, flags=re.S,
     )
     if count != 1:
-        raise SystemExit("Could not find the existing dossier grid")
+        raise SystemExit("Bestaande dossier-grid niet gevonden")
 
     source, count = re.subn(
         r'<strong id="cc-count">.*?</strong>',
         f'<strong id="cc-count">{len(cases)} dossiers</strong>', source, count=1,
     )
     if count != 1:
-        raise SystemExit("Could not update the dossier count")
+        raise SystemExit("Dossierteller niet gevonden")
 
-    old_css = """#cc-archive-demo .status-badge.solved{background:#D71920}
-#cc-archive-demo .status-badge.closed{background:#E07824}
-#cc-archive-demo .status-badge.update{background:#168C83}
-#cc-archive-demo .status-badge.new{background:#315FB5}"""
-    new_css = """#cc-archive-demo .status-badge.solved{background:#17365D}
-#cc-archive-demo .status-badge.closed{background:#E07824}
-#cc-archive-demo .status-badge.update{background:#9C5B00}
-#cc-archive-demo .status-badge.new{background:#6741A5}"""
-    source = replace_once(source, old_css, new_css, "the existing status badge colors")
-
+    # The current page already has the approved status colors. Do not alter CSS/design.
     source = source.replace(
         'const rows=cases.filter(c=>Number(c.year)<=2026&&(!category||c.category===category));',
         'const rows=cases.filter(c=>c.year!==null&&c.year!==""&&Number.isFinite(Number(c.year))&&Number(c.year)<=2026&&(!category||c.category===category));',
@@ -169,14 +148,14 @@ def update_index(source, cases):
 
 def main():
     if len(sys.argv) != 3:
-        raise SystemExit("Usage: build_demo.py cases.json index.html")
+        raise SystemExit("Gebruik: build_demo.py alle-coldcasezaken.json index.html")
     cases = load_cases(sys.argv[1])
     index_path = Path(sys.argv[2])
     original = index_path.read_text(encoding="utf-8")
     updated = update_index(original, cases)
-    # Write only after every expected replacement has succeeded.
+    # Pas schrijven nadat alle controles en vervangingen geslaagd zijn.
     index_path.write_text(updated, encoding="utf-8")
-    print(f"Built {len(cases)} dossiers into {index_path}")
+    print(f"Gebouwd: {len(cases)} dossiers in {index_path}")
 
 
 if __name__ == "__main__":
