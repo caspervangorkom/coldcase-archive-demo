@@ -32,7 +32,6 @@ def status_badges(case):
         "opgelost": ("solved", "OPGELOST"),
         "gesloten": ("closed", "ZAAK GESLOTEN"),
         "update": ("update", "UPDATE"),
-        "nieuw": ("new", "NIEUW"),
     }
     status = str(case.get("status") or "").strip().lower()
     if status not in labels:
