@@ -98,13 +98,13 @@ def make_cards(cases):
                 f'src="{esc(case["image"])}" alt="Dossierfoto bij {esc(case["name"])}">'
                 f'{badges}</div>'
             )
-            else:
-    placeholder = (
-        '<div class="photo-placeholder" style="position:absolute;inset:0;display:flex;'
-        'align-items:center;justify-content:center;padding:18px;color:#68778a;'
-        'text-align:center;font-size:13px;background:#EEF1F4">Foto niet beschikbaar</div>'
-    )
-    photo = f'<div class="photo">{placeholder}{badges}</div>'
+        else:
+            placeholder = (
+                '<div class="photo-placeholder" style="position:absolute;inset:0;display:flex;'
+                'align-items:center;justify-content:center;padding:18px;color:#68778a;'
+                'text-align:center;font-size:13px;background:#EEF1F4">Foto niet beschikbaar</div>'
+            )
+            photo = f'<div class="photo">{placeholder}{badges}</div>'
         year = f' · {esc(case["year"])}' if case["year"] is not None else ""
         cta = "Geef een tip" if case["url"].rstrip("/") == "https://www.coldcasezaken.nl/zaak-zonder-dossier" else "Bekijk dossier"
         cards.append(
@@ -114,7 +114,7 @@ def make_cards(cases):
             f'<div class="card-bottom"><span class="cta">{cta} <span class="arrow" aria-hidden="true">»</span></span></div>'
             f'</div></a>'
         )
-    return "\n".join(cards)
+    return "\\n".join(cards)
 
 
 def update_index(source, cases):
