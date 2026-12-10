@@ -5,10 +5,12 @@
     "record_count": 432,
     "instructions": [
       "Alleen dossiers met active=true worden op de website getoond.",
+      "De drie VOORBEELD-records bovenaan zijn sjablonen. Kopieer een voorbeeld en pas alle velden aan.",
+      "Laat active=false bij voorbeelden en concepten; zet pas op true na controle.",
+      "Gebruik bij een dubbele moord één dossierrecord en één gecombineerde foto met beide portretten.",
       "Gebruik category uitsluitend voor het categorielabel.",
-      "Gebruik status uitsluitend voor het statuslabel.",
-      "Laat status leeg als er geen statuslabel getoond moet worden.",
-      "Gebruik voor een nieuw dossier een uniek id."
+      "Gebruik status uitsluitend voor het statuslabel: opgelost, gesloten of update. Laat status leeg als er geen statuslabel getoond moet worden.",
+      "Gebruik voor ieder dossier een uniek id."
     ],
     "categories": [
       "Moord",
@@ -20,11 +22,43 @@
       "",
       "opgelost",
       "gesloten",
-      "update",
-      "nieuw"
+      "update"
     ]
   },
   "cases": [
+    {
+      "id": "VOORBEELD-01",
+      "name": "VOORBEELD – De moord op [naam slachtoffer]",
+      "place": "[Plaats]",
+      "year": 2000,
+      "category": "Moord",
+      "image": "[URL naar portretfoto]",
+      "url": "https://www.coldcasezaken.nl/[dossier-url]",
+      "status": "",
+      "active": false
+    },
+    {
+      "id": "VOORBEELD-02",
+      "name": "VOORBEELD – De dubbele moord op [namen slachtoffers]",
+      "place": "[Plaats]",
+      "year": 2000,
+      "category": "Moord",
+      "image": "[URL naar gecombineerde foto met beide portretten]",
+      "url": "https://www.coldcasezaken.nl/[dossier-url]",
+      "status": "",
+      "active": false
+    },
+    {
+      "id": "VOORBEELD-03",
+      "name": "VOORBEELD – De vermissing van [naam]",
+      "place": "[Plaats]",
+      "year": 2000,
+      "category": "Vermissing",
+      "image": "[URL naar portretfoto]",
+      "url": "https://www.coldcasezaken.nl/[dossier-url]",
+      "status": "",
+      "active": false
+    },
     {
       "id": "kris-kremers-lisanne-froon",
       "name": "De mysterieuze dood van Kris Kremers en Lisanne Froon - Panama 2014",
@@ -4777,16 +4811,5 @@
       "status": "",
       "active": true
     }
-  ],
-  "_template": {
-    "id": "unieke-dossier-id",
-    "name": "Naam van het dossier",
-    "place": "Plaats",
-    "year": 2000,
-    "category": "Vermissing",
-    "image": "",
-    "url": "https://www.coldcasezaken.nl/dossier-url",
-    "status": "",
-    "active": false
-  }
+  ]
 }
