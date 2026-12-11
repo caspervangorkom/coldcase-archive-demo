@@ -147,15 +147,16 @@ def update_index(source, cases):
     if count != 1:
         raise SystemExit("Dossierteller niet gevonden")
 
-    # Add a thematic option without changing the four official main categories.
-    source, count = re.subn(
-        r'(<option>Overige</option>)(</select>)',
-        r'\1<option value="Prostitutiemoorden">Prostitutiemoorden</option>\2',
-        source, count=1,
-    )
-    if count != 1:
-        raise SystemExit("Categorie-dropdown niet gevonden")
-
+    # Add the thematic option only when it is not already present.
+    if 'value="Prostitutiemoorden"' not in source:
+        source, count = re.subn(
+            r'(<option>Overige</option>)(</select>)',
+            r'\1<option value="Prostitutiemoorden">Prostitutiemoorden</option>\2',
+            source, count=1,
+        )
+        if count != 1:
+            raise SystemExit("Categorie-dropdown niet gevonden")
+    
     # Thematic selection is separate from the canonical category field.
     source = source.replace(
         '(!category||c.category===category)',
