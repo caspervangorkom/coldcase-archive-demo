@@ -5,12 +5,11 @@
     "record_count": 432,
     "instructions": [
       "Alleen dossiers met active=true worden op de website getoond.",
-      "De drie VOORBEELD-records bovenaan zijn sjablonen. Kopieer een voorbeeld en pas alle velden aan.",
-      "Laat active=false bij voorbeelden en concepten; zet pas op true na controle.",
-      "Gebruik bij een dubbele moord één dossierrecord en één gecombineerde foto met beide portretten.",
       "Gebruik category uitsluitend voor het categorielabel.",
-      "Gebruik status uitsluitend voor het statuslabel: opgelost, gesloten of update. Laat status leeg als er geen statuslabel getoond moet worden.",
-      "Gebruik voor ieder dossier een uniek id."
+      "Gebruik status uitsluitend voor het statuslabel.",
+      "Laat status leeg als er geen statuslabel getoond moet worden.",
+      "Gebruik voor een nieuw dossier een uniek id.",
+      "Gebruik themes uitsluitend voor aanvullende thematische filters; wijzig category niet."
     ],
     "categories": [
       "Moord",
@@ -22,43 +21,14 @@
       "",
       "opgelost",
       "gesloten",
-      "update"
+      "update",
+      "nieuw"
+    ],
+    "themes": [
+      "Prostitutiemoorden"
     ]
   },
   "cases": [
-    {
-      "id": "VOORBEELD-01",
-      "name": "VOORBEELD – De moord op [naam slachtoffer]",
-      "place": "[Plaats]",
-      "year": 2000,
-      "category": "Moord",
-      "image": "[URL naar portretfoto]",
-      "url": "https://www.coldcasezaken.nl/[dossier-url]",
-      "status": "",
-      "active": false
-    },
-    {
-      "id": "VOORBEELD-02",
-      "name": "VOORBEELD – De dubbele moord op [namen slachtoffers]",
-      "place": "[Plaats]",
-      "year": 2000,
-      "category": "Moord",
-      "image": "[URL naar gecombineerde foto met beide portretten]",
-      "url": "https://www.coldcasezaken.nl/[dossier-url]",
-      "status": "",
-      "active": false
-    },
-    {
-      "id": "VOORBEELD-03",
-      "name": "VOORBEELD – De vermissing van [naam]",
-      "place": "[Plaats]",
-      "year": 2000,
-      "category": "Vermissing",
-      "image": "[URL naar portretfoto]",
-      "url": "https://www.coldcasezaken.nl/[dossier-url]",
-      "status": "",
-      "active": false
-    },
     {
       "id": "kris-kremers-lisanne-froon",
       "name": "De mysterieuze dood van Kris Kremers en Lisanne Froon - Panama 2014",
@@ -277,7 +247,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/441301168_960373208745258_3337259912846847405_n-standard.png",
       "url": "https://www.coldcasezaken.nl/coby-toet",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "gerda-merchel",
@@ -288,7 +261,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/image-high-3758yw.png?enable-io=true&enable=upscale&crop=1.2476%3A1&width=800",
       "url": "https://www.coldcasezaken.nl/gerda-merchel",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "germa-van-den-boom",
@@ -354,7 +330,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/espinal-manzuela-high-7jxzy3.jpg?enable-io=true&width=800",
       "url": "https://www.coldcasezaken.nl/helena-mendonca",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "sjef-delahaije",
@@ -486,7 +465,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/1-241.jpg",
       "url": "https://www.coldcasezaken.nl/marie-christine-jonas",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "simone-de-laat",
@@ -761,7 +743,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/image-28.png",
       "url": "https://www.coldcasezaken.nl/marina-denzler",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "francina-hoogland",
@@ -772,7 +757,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/image-29.png",
       "url": "https://www.coldcasezaken.nl/francina-hoogland",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "folkert-veenstra",
@@ -937,7 +925,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/kpld91/dubbele-foto.jpg?enable-io=true&enable=upscale&crop=1.294%3A1%2Coffset-x68&width=800",
       "url": "https://www.coldcasezaken.nl/judit-nyari",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "onbekend-babylijkje",
@@ -1242,7 +1233,7 @@
       "place": "Sittard",
       "year": 1996,
       "category": "Vermissing",
-      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/2-high-qnxntx.png",
+      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/image-high-lvr8ki.png?enable-io=true&enable=upscale&crop=1.2558%3A1%2Coffset-x34&width=800",
       "url": "https://www.coldcasezaken.nl/rosa-van-der-palen",
       "status": "",
       "active": true
@@ -1300,7 +1291,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/1-7.png",
       "url": "https://www.coldcasezaken.nl/simone-riedel",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "orhan-kirac",
@@ -1322,7 +1316,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/image-standard.png",
       "url": "https://www.coldcasezaken.nl/ancharee-sripho",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "onbekend-baby-lijkje",
@@ -1355,7 +1352,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/1-190.jpg",
       "url": "https://www.coldcasezaken.nl/mirjam-moeller",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "marcel-carton",
@@ -1399,7 +1399,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/1-208.jpg",
       "url": "https://www.coldcasezaken.nl/jacqueline-antes",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "justus-hertig",
@@ -1443,7 +1446,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/image-standard-ji7z8h.png",
       "url": "https://www.coldcasezaken.nl/jolanda-meijer",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "een-onbekende-man-2",
@@ -1476,7 +1482,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/image-high-kz5co5.png?enable-io=true&enable=upscale&crop=0.7074%3A1&width=800",
       "url": "https://www.coldcasezaken.nl/kanadid-ahmed-gaste",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "cornelis-booisma",
@@ -1564,7 +1573,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/150-2.jpg",
       "url": "https://www.coldcasezaken.nl/jeanette-sip",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "linda-mens",
@@ -1608,7 +1620,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/1-145.jpg",
       "url": "https://www.coldcasezaken.nl/nadia-mehallaoui",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "tonny-ter-horst",
@@ -1685,7 +1700,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/dyora-bosgra-high.jpg?enable-io=true&width=300",
       "url": "https://www.coldcasezaken.nl/dyora-bosgra",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "ringo-deman",
@@ -1751,7 +1769,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/67162633_640171286467240_3481722574306541568_n.jpg",
       "url": "https://www.coldcasezaken.nl/ilona-quaedflieg",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "wendy-whitehead",
@@ -1839,7 +1860,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/1-93.jpg",
       "url": "https://www.coldcasezaken.nl/jeanette-derksen",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "deborah-rosiek",
@@ -1861,7 +1885,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/12401.jpg",
       "url": "https://www.coldcasezaken.nl/judy-pineda",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "mark-kerssens",
@@ -1883,7 +1910,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/vq7yrf/76607569_722402404910794_3841337969797496832_n.jpg?enable-io=true&enable=upscale&crop=0.6848%3A1&width=800",
       "url": "https://www.coldcasezaken.nl/samira-van-de-wal",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "piet-mergelsberg",
@@ -2015,7 +2045,10 @@
       "image": "",
       "url": "https://www.coldcasezaken.nl/nung-lung-withoon-richtert",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "arhimou-selma-ameziane",
@@ -2290,7 +2323,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/462553593_1622732771978779_4291759616688912269_n-high.png?enable-io=true&enable=upscale&crop=0.9569%3A1&width=800",
       "url": "https://www.coldcasezaken.nl/bernadett-szabo",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "rein-weehuizen",
@@ -2345,7 +2381,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/1-171.jpg",
       "url": "https://www.coldcasezaken.nl/marian-kusters",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "christiaan-weststeijn",
@@ -2367,7 +2406,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/ta3kfr/image-44.png?enable-io=true&enable=upscale&crop=0.7763%3A1&width=800",
       "url": "https://www.coldcasezaken.nl/sandra-martinez-burbano",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "herman-ploegstra",
@@ -2411,7 +2453,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/ad23p6/1-244.jpg?enable-io=true&enable=upscale&crop=1.4938%3A1%2Coffset-y18&width=800",
       "url": "https://www.coldcasezaken.nl/ida-sjamsudin",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "heidy-goedhart",
@@ -2466,7 +2511,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/2-19.jpg",
       "url": "https://www.coldcasezaken.nl/stefanie-blijd",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "christelle-sandervorst",
@@ -3511,7 +3559,10 @@
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/adobe-express-qr-code-1-high-w3sutk.png?enable-io=true&enable=upscale&crop=1.5798%3A1&width=800",
       "url": "https://www.coldcasezaken.nl/ina-vos",
       "status": "",
-      "active": true
+      "active": true,
+      "themes": [
+        "Prostitutiemoorden"
+      ]
     },
     {
       "id": "henk-gerritsen",
@@ -3706,7 +3757,7 @@
       "place": "Heerlen",
       "year": 1984,
       "category": "Moord",
-      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/patrick-van-der-bolt-high-w232mb.jpg?enable-io=true&width=800",
+      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/putman-high.png?enable-io=true&enable=upscale&crop=0.8148%3A1&width=800",
       "url": "https://www.coldcasezaken.nl/zaak-zonder-dossier",
       "status": "",
       "active": true
@@ -4811,5 +4862,16 @@
       "status": "",
       "active": true
     }
-  ]
+  ],
+  "_template": {
+    "id": "unieke-dossier-id",
+    "name": "Naam van het dossier",
+    "place": "Plaats",
+    "year": 2000,
+    "category": "Vermissing",
+    "image": "",
+    "url": "https://www.coldcasezaken.nl/dossier-url",
+    "status": "",
+    "active": false
+  }
 }
