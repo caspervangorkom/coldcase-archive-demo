@@ -657,7 +657,7 @@ function setup(){
 }
 function renderChart(){
  const category=$("cc-type").value;
- const rows=cases.filter(c=>c.year!==null&&c.year!==""&&Number.isFinite(Number(c.year))&&Number(c.year)<=2026&&(!category||(c.category===category)));
+ const rows=cases.filter(c=>c.year!==null&&c.year!==""&&Number.isFinite(Number(c.year))&&Number(c.year)<=2026&&(!category||c.category===category));
  const decadeMap={};
  rows.forEach(c=>{const d=Math.floor(Number(c.year)/10)*10;(decadeMap[d]??=[]).push(c)});
  const decades=Object.keys(decadeMap).map(Number).sort((a,b)=>b-a);
@@ -719,7 +719,7 @@ function showMissingImage(img){
 function renderCards(){
  const q=$("cc-search").value.trim().toLowerCase(),dec=$("cc-decade").value;
  const status=$("cc-status").value;
- let list=cases.filter(c=>(!q||(c.name+" "+c.place+" "+c.year).toLowerCase().includes(q))&&(!$("cc-type").value||(c.category===$("cc-type").value))&&(!dec||(c.year>=Number(dec)&&c.year<Number(dec)+10))&&(!selectedYear||String(c.year)===selectedYear)&&(!status||(status==="solved"&&c.status==="opgelost")||(status==="closed"&&c.status==="gesloten")||(status==="updated"&&c.status==="update")||(status==="added"&&c.status==="nieuw")));
+ let list=cases.filter(c=>(!q||(c.name+" "+c.place+" "+c.year).toLowerCase().includes(q))&&(!$("cc-type").value||c.category===$("cc-type").value)&&(!dec||(c.year>=Number(dec)&&c.year<Number(dec)+10))&&(!selectedYear||String(c.year)===selectedYear)&&(!status||(status==="solved"&&c.status==="opgelost")||(status==="closed"&&c.status==="gesloten")||(status==="updated"&&c.status==="update")||(status==="added"&&c.status==="nieuw")));
  const s=$("cc-sort").value;
  const collator=new Intl.Collator("nl",{sensitivity:"base",numeric:true});
  const sortName=value=>String(value||"")
