@@ -2,22 +2,21 @@
   "_info": {
     "description": "Beheerbestand voor de pagina Alle Coldcasezaken.",
     "version": 1,
-    "record_count": 432,
+    "record_count": 433,
     "instructions": [
       "Alleen dossiers met active=true worden op de website getoond.",
       "Gebruik category uitsluitend voor het categorielabel.",
       "Gebruik status uitsluitend voor het statuslabel.",
       "Laat status leeg als er geen statuslabel getoond moet worden.",
-      "Gebruik voor een nieuw dossier een uniek id.",
-      "Gebruik themes uitsluitend voor aanvullende thematische filters; wijzig category niet."
+      "Gebruik voor een nieuw dossier een uniek id."
     ],
-"categories": [
-  "Moord",
-  "Vermissing",
-  "Onbekende doden",
-  "Prostitutiemoorden",
-  "Overige"
-],
+    "categories": [
+      "Moord",
+      "Vermissing",
+      "Onbekende doden",
+      "Prostitutiemoorden",
+      "Overige"
+    ],
     "statuses": [
       "",
       "opgelost",
@@ -25,55 +24,53 @@
       "update",
       "nieuw"
     ],
-"themes": [
-],
-},
+    "themes": []
+  },
   "cases": [
-{
-  "id": "template-vermissing-01",
-  "name": "De vermissing van Voorbeeld 2000",
-  "place": "Amsterdam",
-  "year": 2000,
-  "category": "Vermissing",
-  "image": "",
-  "url": "https://www.coldcasezaken.nl/voorbeeld-dossier",
-  "status": "",
-  "active": false
-},
-{
-  "id": "template-moord-02",
-  "name": "De moord op Voorbeeld 2000",
-  "place": "Utrecht",
-  "year": 2000,
-  "category": "Moord",
-  "image": "",
-  "url": "https://www.coldcasezaken.nl/voorbeeld-dossier",
-  "status": "",
-  "active": false
-},
-{
-  "id": "template-onbekende-dode-03",
-  "name": "Onbekende persoon 2000",
-  "place": "Rotterdam",
-  "year": 2000,
-  "category": "Onbekende doden",
-  "image": "",
-  "url": "https://www.coldcasezaken.nl/voorbeeld-dossier",
-  "status": "",
-  "active": false
-},
-{
-  "id": "template-overige-04",
-  "name": "Coldcase voorbeeld 2000",
-  "place": "Den Haag",
-  "year": 2000,
-  "category": "Overige",
-  "image": "",
-  "url": "https://www.coldcasezaken.nl/voorbeeld-dossier",
-  "status": "",
-  "active": false
-}
-
+    {
+      "id": "template-vermissing-01",
+      "name": "De vermissing van Voorbeeld 2000",
+      "place": "Amsterdam",
+      "year": 2000,
+      "category": "Vermissing",
+      "image": "",
+      "url": "https://www.coldcasezaken.nl/voorbeeld-dossier",
+      "status": "",
+      "active": false
+    },
+    {
+      "id": "template-moord-02",
+      "name": "De moord op Voorbeeld 2000",
+      "place": "Utrecht",
+      "year": 2000,
+      "category": "Moord",
+      "image": "",
+      "url": "https://www.coldcasezaken.nl/voorbeeld-dossier",
+      "status": "",
+      "active": false
+    },
+    {
+      "id": "template-onbekende-dode-03",
+      "name": "Onbekende persoon 2000",
+      "place": "Rotterdam",
+      "year": 2000,
+      "category": "Onbekende doden",
+      "image": "",
+      "url": "https://www.coldcasezaken.nl/voorbeeld-dossier",
+      "status": "",
+      "active": false
+    },
+    {
+      "id": "template-overige-04",
+      "name": "Coldcase voorbeeld 2000",
+      "place": "Den Haag",
+      "year": 2000,
+      "category": "Overige",
+      "image": "",
+      "url": "https://www.coldcasezaken.nl/voorbeeld-dossier",
+      "status": "",
+      "active": false
+    },
     {
       "id": "kris-kremers-lisanne-froon",
       "name": "De mysterieuze dood van Kris Kremers en Lisanne Froon - Panama 2014",
@@ -288,28 +285,22 @@
       "name": "De moord op Coby Toet 1984",
       "place": "Rotterdam",
       "year": 1984,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/441301168_960373208745258_3337259912846847405_n-standard.png",
       "url": "https://www.coldcasezaken.nl/coby-toet",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "gerda-merchel",
       "name": "De moord op Gerda Merchel 1984",
       "place": "Zeewolde",
       "year": 1984,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/image-high-3758yw.png?enable-io=true&enable=upscale&crop=1.2476%3A1&width=800",
       "url": "https://www.coldcasezaken.nl/gerda-merchel",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "germa-van-den-boom",
@@ -371,14 +362,11 @@
       "name": "Moord op Helena Mendonca, Guarda Lupe Espinal en Rosanna Hidalgo Manzuela 1987",
       "place": "Terneuzen",
       "year": 1987,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/espinal-manzuela-high-7jxzy3.jpg?enable-io=true&width=800",
       "url": "https://www.coldcasezaken.nl/helena-mendonca",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "sjef-delahaije",
@@ -506,14 +494,11 @@
       "name": "De moord op Marie Christine Jonas 1989",
       "place": "Amsterdam",
       "year": 1989,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/1-241.jpg",
       "url": "https://www.coldcasezaken.nl/marie-christine-jonas",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "simone-de-laat",
@@ -784,28 +769,22 @@
       "name": "De moord op Marina Denzler 1992",
       "place": "Heerlen",
       "year": 1992,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/image-28.png",
       "url": "https://www.coldcasezaken.nl/marina-denzler",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "francina-hoogland",
       "name": "De moord op Francina Hoogland 1992",
       "place": "Den Haag",
       "year": 1992,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/image-29.png",
       "url": "https://www.coldcasezaken.nl/francina-hoogland",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "folkert-veenstra",
@@ -966,14 +945,11 @@
       "name": "De moord op Judit Nyari 1993",
       "place": "Dronten",
       "year": 1993,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/kpld91/dubbele-foto.jpg?enable-io=true&enable=upscale&crop=1.294%3A1%2Coffset-x68&width=800",
       "url": "https://www.coldcasezaken.nl/judit-nyari",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "onbekend-babylijkje",
@@ -1332,14 +1308,11 @@
       "name": "De moord op Simone Riedel 1997",
       "place": "Heerlen",
       "year": 1997,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/1-7.png",
       "url": "https://www.coldcasezaken.nl/simone-riedel",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "orhan-kirac",
@@ -1357,14 +1330,11 @@
       "name": "De moord op Ancharee Sripho 1997",
       "place": "Dordrecht",
       "year": 1997,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/image-standard.png",
       "url": "https://www.coldcasezaken.nl/ancharee-sripho",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "onbekend-baby-lijkje",
@@ -1393,14 +1363,11 @@
       "name": "De moord op Mirjam Möller 1997",
       "place": "Rotterdam",
       "year": 1997,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/1-190.jpg",
       "url": "https://www.coldcasezaken.nl/mirjam-moeller",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "marcel-carton",
@@ -1440,14 +1407,11 @@
       "name": "De moord op Jacqueline Antes 1997",
       "place": "Zeewolde",
       "year": 1997,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/1-208.jpg",
       "url": "https://www.coldcasezaken.nl/jacqueline-antes",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "justus-hertig",
@@ -1487,14 +1451,11 @@
       "name": "De vermissing van Jolanda Meijer 1998",
       "place": "Groningen",
       "year": 1998,
-      "category": "Vermissing",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/image-standard-ji7z8h.png",
       "url": "https://www.coldcasezaken.nl/jolanda-meijer",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "een-onbekende-man-2",
@@ -1523,14 +1484,11 @@
       "name": "De moord op Kanadid Ahmed Gaste 1998",
       "place": "Haarlemmermeer",
       "year": 1998,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/image-high-kz5co5.png?enable-io=true&enable=upscale&crop=0.7074%3A1&width=800",
       "url": "https://www.coldcasezaken.nl/kanadid-ahmed-gaste",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "cornelis-booisma",
@@ -1614,14 +1572,11 @@
       "name": "De moord op Jeanette Sip 1999",
       "place": "Rotterdam",
       "year": 1999,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/150-2.jpg",
       "url": "https://www.coldcasezaken.nl/jeanette-sip",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "linda-mens",
@@ -1661,14 +1616,11 @@
       "name": "De moord op Nadia Mehallaoui 2000",
       "place": "Maria Hoop",
       "year": 2000,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/1-145.jpg",
       "url": "https://www.coldcasezaken.nl/nadia-mehallaoui",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "tonny-ter-horst",
@@ -1741,14 +1693,11 @@
       "name": "De moord op Dyora Bosgra 2001",
       "place": "Apeldoorn",
       "year": 2001,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/dyora-bosgra-high.jpg?enable-io=true&width=300",
       "url": "https://www.coldcasezaken.nl/dyora-bosgra",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "ringo-deman",
@@ -1810,14 +1759,11 @@
       "name": "De moord op Ilona Quaedflieg 2001",
       "place": "Brunssum",
       "year": 2001,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/67162633_640171286467240_3481722574306541568_n.jpg",
       "url": "https://www.coldcasezaken.nl/ilona-quaedflieg",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "wendy-whitehead",
@@ -1901,14 +1847,11 @@
       "name": "De moord op Jeanette Derksen 2003",
       "place": "Vuren",
       "year": 2003,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/1-93.jpg",
       "url": "https://www.coldcasezaken.nl/jeanette-derksen",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "deborah-rosiek",
@@ -1926,14 +1869,11 @@
       "name": "De moord op Judy Pineda 2003",
       "place": "Amsterdam",
       "year": 2003,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/12401.jpg",
       "url": "https://www.coldcasezaken.nl/judy-pineda",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "mark-kerssens",
@@ -1951,14 +1891,11 @@
       "name": "De moord op Samira van de Wal 2003",
       "place": "Heerlen",
       "year": 2003,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/vq7yrf/76607569_722402404910794_3841337969797496832_n.jpg?enable-io=true&enable=upscale&crop=0.6848%3A1&width=800",
       "url": "https://www.coldcasezaken.nl/samira-van-de-wal",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "piet-mergelsberg",
@@ -2086,14 +2023,11 @@
       "name": "De moord op Nung Lung Withoon Richtert 2004",
       "place": "Amsterdam",
       "year": 2004,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "",
       "url": "https://www.coldcasezaken.nl/nung-lung-withoon-richtert",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "arhimou-selma-ameziane",
@@ -2364,14 +2298,11 @@
       "name": "De moord op Bernadett Szabo 2008",
       "place": "Amsterdam",
       "year": 2008,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/462553593_1622732771978779_4291759616688912269_n-high.png?enable-io=true&enable=upscale&crop=0.9569%3A1&width=800",
       "url": "https://www.coldcasezaken.nl/bernadett-szabo",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "rein-weehuizen",
@@ -2422,14 +2353,11 @@
       "name": "De vermissing van Marian Kusters 2009",
       "place": "Groningen",
       "year": 2009,
-      "category": "Vermissing",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/1-171.jpg",
       "url": "https://www.coldcasezaken.nl/marian-kusters",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "christiaan-weststeijn",
@@ -2447,14 +2375,11 @@
       "name": "De moord op Sandra Martinez Burbano 2010",
       "place": "Rotterdam",
       "year": 2010,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/ta3kfr/image-44.png?enable-io=true&enable=upscale&crop=0.7763%3A1&width=800",
       "url": "https://www.coldcasezaken.nl/sandra-martinez-burbano",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "herman-ploegstra",
@@ -2494,14 +2419,11 @@
       "name": "De moord op Ida Sjamsudin 2010",
       "place": "Arnhem",
       "year": 2010,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/ad23p6/1-244.jpg?enable-io=true&enable=upscale&crop=1.4938%3A1%2Coffset-y18&width=800",
       "url": "https://www.coldcasezaken.nl/ida-sjamsudin",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "heidy-goedhart",
@@ -2552,14 +2474,11 @@
       "name": "De vermissing van Stefanie Blijd 2011",
       "place": "Amsterdam",
       "year": 2011,
-      "category": "Vermissing",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/2-19.jpg",
       "url": "https://www.coldcasezaken.nl/stefanie-blijd",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "christelle-sandervorst",
@@ -3600,14 +3519,11 @@
       "name": "De moord op Ina Vos 1997",
       "place": "Amsterdam",
       "year": 1997,
-      "category": "Moord",
+      "category": "Prostitutiemoorden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/adobe-express-qr-code-1-high-w3sutk.png?enable-io=true&enable=upscale&crop=1.5798%3A1&width=800",
       "url": "https://www.coldcasezaken.nl/ina-vos",
       "status": "",
-      "active": true,
-      "themes": [
-        "Prostitutiemoorden"
-      ]
+      "active": true
     },
     {
       "id": "henk-gerritsen",
@@ -4908,14 +4824,15 @@
       "active": true
     },
     {
-    "id": "robert-van-den-berg",
-    "name": "De cold case van Robert van den Berg 1994",
-    "place": "Den Haag",
-    "year": 1994,
-    "category": "Moord",
-    "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/jonge-man-met-blonde-gordijnenkapsel-high.png?enable-io=true&crop=1.0608%3A1&width=800",
-    "url": "https://www.coldcasezaken.nl/robert-van-den-berg",
-    "status": "",
-    "active": true
-  }
+      "id": "robert-van-den-berg",
+      "name": "De cold case van Robert van den Berg 1994",
+      "place": "Den Haag",
+      "year": 1994,
+      "category": "Moord",
+      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/jonge-man-met-blonde-gordijnenkapsel-high.png?enable-io=true&crop=1.0608%3A1&width=800",
+      "url": "https://www.coldcasezaken.nl/robert-van-den-berg",
+      "status": "",
+      "active": true
+    }
+  ]
 }
