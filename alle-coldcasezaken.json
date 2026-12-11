@@ -11,12 +11,13 @@
       "Gebruik voor een nieuw dossier een uniek id.",
       "Gebruik themes uitsluitend voor aanvullende thematische filters; wijzig category niet."
     ],
-    "categories": [
-      "Moord",
-      "Vermissing",
-      "Onbekende doden",
-      "Overige"
-    ],
+"categories": [
+  "Moord",
+  "Vermissing",
+  "Onbekende doden",
+  "Prostitutiemoorden",
+  "Overige"
+],
     "statuses": [
       "",
       "opgelost",
@@ -24,10 +25,9 @@
       "update",
       "nieuw"
     ],
-    "themes": [
-      "Prostitutiemoorden"
-    ]
-  },
+"themes": [
+],
+},
   "cases": [
 {
   "id": "template-vermissing-01",
