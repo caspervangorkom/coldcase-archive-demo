@@ -23,6 +23,7 @@ def category_css_class(category):
         "Moord": "moord",
         "Vermissing": "vermissing",
         "Onbekende doden": "onbekend",
+        "Prostitutiemoorden": "moord",
         "Overige": "overige",
     }.get(category, "overige")
 
@@ -66,7 +67,7 @@ def load_cases(path):
             raise ValueError(f"Ongeldige dossierlink voor {case_id}: {url!r}")
         category = str(item.get("category") or "Overige").strip()
         if category not in {"Moord", "Vermissing", "Onbekende doden", "Prostitutiemoorden", "Overige"}:
-        raise ValueError(f"Onbekende categorie voor {case_id}: {category!r}")
+            raise ValueError(f"Onbekende categorie voor {case_id}: {category!r}")
         year = item.get("year")
         if year in ("", None):
             year = None
@@ -118,7 +119,7 @@ def make_cards(cases):
             f'<div class="card-bottom"><span class="cta">{cta} <span class="arrow" aria-hidden="true">»</span></span></div>'
             f'</div></a>'
         )
-    return "\\n".join(cards)
+    return "\n".join(cards)
 
 
 def update_index(source, cases):
@@ -147,24 +148,35 @@ def update_index(source, cases):
     if count != 1:
         raise SystemExit("Dossierteller niet gevonden")
 
-    # Add the thematic option only when it is not already present.
-    if 'value="Prostitutiemoorden"' not in source:
+    # Prostitutiemoorden is a regular fifth category, not a thematic filter.
+    if '<option>Prostitutiemoorden</option>' not in source and '<option value="Prostitutiemoorden">Prostitutiemoorden</option>' not in source:
         source, count = re.subn(
-            r'(<option>Overige</option>)(</select>)',
-            r'\1<option value="Prostitutiemoorden">Prostitutiemoorden</option>\2',
+            r'(<option>Onbekende doden</option>)(\s*)(<option>Overige</option>)',
+            r'\1\2<option>Prostitutiemoorden</option>\2\3',
             source, count=1,
         )
         if count != 1:
             raise SystemExit("Categorie-dropdown niet gevonden")
-    
-    # Thematic selection is separate from the canonical category field.
+    # Keep every category-driven part of the existing page in sync.
     source = source.replace(
-        '(!category||c.category===category)',
-        '(!category||(category==="Prostitutiemoorden"?(c.themes||[]).includes(category):c.category===category))',
+        'const catClass=value=>value==="Moord"?"moord":value==="Vermissing"?"vermissing":value==="Onbekende doden"?"onbekend":"overige";',
+        'const catClass=value=>value==="Moord"||value==="Prostitutiemoorden"?"moord":value==="Vermissing"?"vermissing":value==="Onbekende doden"?"onbekend":"overige";',
     )
     source = source.replace(
-        '(!$("cc-type").value||c.category===$("cc-type").value)',
-        '(!$("cc-type").value||($("cc-type").value==="Prostitutiemoorden"?(c.themes||[]).includes("Prostitutiemoorden"):c.category===$("cc-type").value))',
+        'const cats=["Moord","Vermissing","Onbekende doden","Overige"];',
+        'const cats=["Moord","Vermissing","Onbekende doden","Prostitutiemoorden","Overige"];',
+    )
+    source = source.replace(
+        '"Onbekende doden":"#397c78","Overige":"#68778a"',
+        '"Onbekende doden":"#397c78","Prostitutiemoorden":"#3985B8","Overige":"#68778a"',
+    )
+    source = source.replace(
+        'category==="Prostitutiemoorden"?(c.themes||[]).includes(category):c.category===category',
+        'c.category===category',
+    )
+    source = source.replace(
+        '$("cc-type").value==="Prostitutiemoorden"?(c.themes||[]).includes("Prostitutiemoorden"):c.category===$("cc-type").value',
+        'c.category===$("cc-type").value',
     )
     source = source.replace(
         'scope.style.background=category?categoryColors[category]:"#eaf0f7";',
