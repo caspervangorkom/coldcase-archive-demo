@@ -32,6 +32,7 @@ def status_badges(case):
         "opgelost": ("solved", "OPGELOST"),
         "gesloten": ("closed", "ZAAK GESLOTEN"),
         "update": ("update", "UPDATE"),
+        "nieuw": ("new", "NIEUW"),
     }
     status = str(case.get("status") or "").strip().lower()
     if status not in labels:
@@ -71,12 +72,16 @@ def load_cases(path):
             year = None
         elif not isinstance(year, (int, float)):
             raise ValueError(f"Ongeldig jaartal voor {case_id}: {year!r}")
+        themes = item.get("themes") or []
+        if not isinstance(themes, list) or not all(isinstance(theme, str) for theme in themes):
+            raise ValueError(f"Ongeldige thematische labels voor {case_id}: {themes!r}")
         cases.append({
             "id": case_id,
             "name": name,
             "place": str(item.get("place") or "").strip(),
             "year": year,
             "category": category,
+            "themes": themes,
             "image": str(item.get("image") or "").strip(),
             "url": url,
             "status": str(item.get("status") or "").strip().lower(),
@@ -142,10 +147,31 @@ def update_index(source, cases):
     if count != 1:
         raise SystemExit("Dossierteller niet gevonden")
 
-    # The current page already has the approved status colors. Do not alter CSS/design.
+    # Add a thematic option without changing the four official main categories.
+    source, count = re.subn(
+        r'(<option>Overige</option>)(</select>)',
+        r'\1<option value="Prostitutiemoorden">Prostitutiemoorden</option>\2',
+        source, count=1,
+    )
+    if count != 1:
+        raise SystemExit("Categorie-dropdown niet gevonden")
+
+    # Thematic selection is separate from the canonical category field.
     source = source.replace(
-        'const rows=cases.filter(c=>Number(c.year)<=2026&&(!category||c.category===category));',
-        'const rows=cases.filter(c=>c.year!==null&&c.year!==""&&Number.isFinite(Number(c.year))&&Number(c.year)<=2026&&(!category||c.category===category));',
+        '(!category||c.category===category)',
+        '(!category||(category==="Prostitutiemoorden"?(c.themes||[]).includes(category):c.category===category))',
+    )
+    source = source.replace(
+        '(!$("cc-type").value||c.category===$("cc-type").value)',
+        '(!$("cc-type").value||($("cc-type").value==="Prostitutiemoorden"?(c.themes||[]).includes("Prostitutiemoorden"):c.category===$("cc-type").value))',
+    )
+    source = source.replace(
+        'scope.style.background=category?categoryColors[category]:"#eaf0f7";',
+        'scope.style.background=categoryColors[category]||"#eaf0f7";',
+    )
+    source = source.replace(
+        'scope.style.color=category?"#fff":"#224576";',
+        'scope.style.color=categoryColors[category]?"#fff":"#224576";',
     )
     return source
 
