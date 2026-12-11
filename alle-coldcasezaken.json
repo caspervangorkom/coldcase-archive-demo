@@ -29,6 +29,51 @@
     ]
   },
   "cases": [
+{
+  "id": "template-vermissing-01",
+  "name": "De vermissing van Voorbeeld 2000",
+  "place": "Amsterdam",
+  "year": 2000,
+  "category": "Vermissing",
+  "image": "",
+  "url": "https://www.coldcasezaken.nl/voorbeeld-dossier",
+  "status": "",
+  "active": false
+},
+{
+  "id": "template-moord-02",
+  "name": "De moord op Voorbeeld 2000",
+  "place": "Utrecht",
+  "year": 2000,
+  "category": "Moord",
+  "image": "",
+  "url": "https://www.coldcasezaken.nl/voorbeeld-dossier",
+  "status": "",
+  "active": false
+},
+{
+  "id": "template-onbekende-dode-03",
+  "name": "Onbekende persoon 2000",
+  "place": "Rotterdam",
+  "year": 2000,
+  "category": "Onbekende doden",
+  "image": "",
+  "url": "https://www.coldcasezaken.nl/voorbeeld-dossier",
+  "status": "",
+  "active": false
+},
+{
+  "id": "template-overige-04",
+  "name": "Coldcase voorbeeld 2000",
+  "place": "Den Haag",
+  "year": 2000,
+  "category": "Overige",
+  "image": "",
+  "url": "https://www.coldcasezaken.nl/voorbeeld-dossier",
+  "status": "",
+  "active": false
+}
+
     {
       "id": "kris-kremers-lisanne-froon",
       "name": "De mysterieuze dood van Kris Kremers en Lisanne Froon - Panama 2014",
@@ -4861,17 +4906,16 @@
       "url": "https://www.coldcasezaken.nl/monika-tanova",
       "status": "",
       "active": true
-    }
-  ],
-  "_template": {
-    "id": "unieke-dossier-id",
-    "name": "Naam van het dossier",
-    "place": "Plaats",
-    "year": 2000,
-    "category": "Vermissing",
-    "image": "",
-    "url": "https://www.coldcasezaken.nl/dossier-url",
+    },
+    {
+    "id": "robert-van-den-berg",
+    "name": "De cold case van Robert van den Berg 1994",
+    "place": "Den Haag",
+    "year": 1994,
+    "category": "Moord",
+    "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/jonge-man-met-blonde-gordijnenkapsel-high.png?enable-io=true&crop=1.0608%3A1&width=800",
+    "url": "https://www.coldcasezaken.nl/robert-van-den-berg",
     "status": "",
-    "active": false
+    "active": true
   }
 }
