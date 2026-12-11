@@ -178,8 +178,14 @@
    </select>
   </div>
   <div class="filters">
-   <select id="cc-type" aria-label="Categorie"><option value="">Alle categorieën</option><option>Vermissing</option><option>Moord</option><option>Onbekende doden</option><option>Overige</option><option value="Prostitutiemoorden">Prostitutiemoorden</option></select>
-   <input type="hidden" id="cc-decade" value="">
+<select id="cc-type" aria-label="Categorie">
+  <option value="">Alle categorieën</option>
+  <option>Moord</option>
+  <option>Vermissing</option>
+  <option>Onbekende doden</option>
+  <option>Prostitutiemoorden</option>
+  <option>Overige</option>
+</select>   <input type="hidden" id="cc-decade" value="">
    <select id="cc-status" aria-label="Dossierstatus"><option value="">Alle dossiers</option><option value="solved">Opgelost</option><option value="closed">Zaak gesloten</option><option value="updated">Update</option></select>
    </div>
   <div class="timeline" aria-label="Zaken door de jaren heen">
@@ -210,7 +216,7 @@ const isSolved=c=>String(c.status||"").toLowerCase()==="opgelost";
 const statusBadges=c=>{const s=String(c.status||"").toLowerCase();const labels={opgelost:["solved","OPGELOST"],gesloten:["closed","ZAAK GESLOTEN"],update:["update","UPDATE"],nieuw:["new","NIEUW"]};if(!labels[s])return "";return `<div class="status-stack"><span class="status-badge ${labels[s][0]}">${labels[s][1]}</span></div>`;};
 function activeCasesForChart(){
  const category=$("cc-type").value;
- return cases.filter(c=>(!category||(category==="Prostitutiemoorden"?(c.themes||[]).includes(category):c.category===category)));
+ return cases.filter(c=>(!category||c.category===category));
 }
 let selectedDecade="";
 function setup(){
