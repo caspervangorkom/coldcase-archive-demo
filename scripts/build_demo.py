@@ -65,8 +65,8 @@ def load_cases(path):
         if parsed.scheme not in ("http", "https") or parsed.hostname not in ALLOWED_HOSTS:
             raise ValueError(f"Ongeldige dossierlink voor {case_id}: {url!r}")
         category = str(item.get("category") or "Overige").strip()
-        if category not in {"Moord", "Vermissing", "Onbekende doden", "Overige"}:
-            raise ValueError(f"Onbekende categorie voor {case_id}: {category!r}")
+        if category not in {"Moord", "Vermissing", "Onbekende doden", "Prostitutiemoorden", "Overige"}:
+        raise ValueError(f"Onbekende categorie voor {case_id}: {category!r}")
         year = item.get("year")
         if year in ("", None):
             year = None
