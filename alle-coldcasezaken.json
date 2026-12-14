@@ -28,6 +28,83 @@
   },
   "cases": [
     {
+      "id": "antoinette-bont-1995",
+      "name": "De moord op Antoinette Bont 1995",
+      "place": "Groningen",
+      "year": 1995,
+      "category": "Moord",
+      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/antoinette-bont-high.png",
+      "url": "https://www.coldcasezaken.nl/anthoinette-bont",
+      "status": "update",
+      "active": true
+    },
+    {
+      "id": "chris-van-de-werken-1996-geen-sitedossier",
+      "name": "De moord op Chris van de Werken 1996",
+      "place": "Nunspeet",
+      "year": 1996,
+      "category": "Moord",
+      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/ddssa-high.png?enable-io=true&crop=0.752%3A1&width=800",
+      "url": "https://www.coldcasezaken.nl/chris-van-de-werken",
+      "status": "",
+      "active": true
+    },
+    {
+      "id": "henny-maas",
+      "name": "De cold case vermissing van Henny Maas 1975",
+      "place": "Geldrop",
+      "year": 1975,
+      "category": "Vermissing",
+      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/images-1-high-wnzc4q.jpg",
+      "url": "https://www.coldcasezaken.nl/henny-maas",
+      "status": "",
+      "active": true
+    },
+    {
+      "id": "robert-van-den-berg",
+      "name": "De moord op Robert van den Berg 1994",
+      "place": "Den Haag",
+      "year": 1994,
+      "category": "Moord",
+      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/jonge-man-met-blonde-gordijnenkapsel-high.png?enable-io=true&crop=1.0608%3A1&width=800",
+      "url": "https://www.coldcasezaken.nl/robert-van-den-berg",
+      "status": "",
+      "active": true
+    },
+    {
+      "id": "johan-de-waal",
+      "name": "De moord op Johan de Waal 2012",
+      "place": "Boven-Hardinxveld",
+      "year": 2012,
+      "category": "Moord",
+      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/johan-de-waal2-high.png",
+      "url": "https://www.coldcasezaken.nl/johan-de-waal",
+      "status": "",
+      "active": true
+    },
+    {
+      "id": "monika-tanova",
+      "name": "De vermissing van Monika Tanova 2010",
+      "place": "Rotterdam",
+      "year": 2010,
+      "category": "Vermissing",
+      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/saz-high.png",
+      "url": "https://www.coldcasezaken.nl/monika-tanova",
+      "status": "",
+      "active": true
+    },
+    {
+      "id": "john-yellowley",
+      "name": "De moord op John Yellowley 1998",
+      "place": "IJmuiden",
+      "year": 1998,
+      "category": "Moord",
+      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/asasasas-standard-eeol96.png",
+      "url": "https://www.coldcasezaken.nl/john-yellowley",
+      "status": "",
+      "active": true
+    },
+    {
       "id": "template-vermissing-01",
       "name": "De vermissing van Voorbeeld 2000",
       "place": "Amsterdam",
@@ -59,17 +136,6 @@
       "url": "https://www.coldcasezaken.nl/voorbeeld-dossier",
       "status": "",
       "active": false
-    },
-    {
-      "id": "henny-maas",
-      "name": "De cold case vermissing van Henny Maas 1975",
-      "place": "Geldrop",
-      "year": 1975,
-      "category": "Vermissing",
-      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/images-1-high-wnzc4q.jpg",
-      "url": "https://www.coldcasezaken.nl/henny-maas",
-      "status": "",
-      "active": true
     },
     {
       "id": "kris-kremers-lisanne-froon",
@@ -3438,17 +3504,6 @@
       "active": true
     },
     {
-      "id": "antoinette-bont-1995",
-      "name": "De moord op Antoinette Bont 1995",
-      "place": "Groningen",
-      "year": 1995,
-      "category": "Moord",
-      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/antoinette-bont-high.png",
-      "url": "https://www.coldcasezaken.nl/anthoinette-bont",
-      "status": "update",
-      "active": true
-    },
-    {
       "id": "bert-bons-1996-geen-sitedossier",
       "name": "De moord op Bert Bons 1996",
       "place": "Amsterdam",
@@ -3467,17 +3522,6 @@
       "category": "Moord",
       "image": "",
       "url": "https://www.coldcasezaken.nl/zaak-zonder-dossier",
-      "status": "",
-      "active": true
-    },
-    {
-      "id": "chris-van-de-werken-1996-geen-sitedossier",
-      "name": "De moord op Chris van de Werken 1996",
-      "place": "Nunspeet",
-      "year": 1996,
-      "category": "Moord",
-      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/ddssa-high.png?enable-io=true&crop=0.752%3A1&width=800",
-      "url": "https://www.coldcasezaken.nl/chris-van-de-werken",
       "status": "",
       "active": true
     },
@@ -4094,17 +4138,6 @@
       "category": "Moord",
       "image": "",
       "url": "https://www.coldcasezaken.nl/zaak-zonder-dossier",
-      "status": "",
-      "active": true
-    },
-    {
-      "id": "johan-de-waal",
-      "name": "De moord op Johan de Waal 2012",
-      "place": "Boven-Hardinxveld",
-      "year": 2012,
-      "category": "Moord",
-      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/johan-de-waal2-high.png",
-      "url": "https://www.coldcasezaken.nl/johan-de-waal",
       "status": "",
       "active": true
     },
@@ -4798,39 +4831,6 @@
       "category": "Onbekende doden",
       "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/asasassaas-high-zj55j8.png?enable-io=true&enable=upscale&crop=1.1859%3A1%2Coffset-y62&width=800",
       "url": "https://www.coldcasezaken.nl/onbekende-baby-rijnhaven",
-      "status": "",
-      "active": true
-    },
-    {
-      "id": "john-yellowley",
-      "name": "De moord op John Yellowley 1998",
-      "place": "IJmuiden",
-      "year": 1998,
-      "category": "Moord",
-      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/asasasas-standard-eeol96.png",
-      "url": "https://www.coldcasezaken.nl/john-yellowley",
-      "status": "",
-      "active": true
-    },
-    {
-      "id": "monika-tanova",
-      "name": "De vermissing van Monika Tanova 2010",
-      "place": "Rotterdam",
-      "year": 2010,
-      "category": "Vermissing",
-      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/saz-high.png",
-      "url": "https://www.coldcasezaken.nl/monika-tanova",
-      "status": "",
-      "active": true
-    },
-    {
-      "id": "robert-van-den-berg",
-      "name": "De moord op Robert van den Berg 1994",
-      "place": "Den Haag",
-      "year": 1994,
-      "category": "Moord",
-      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/jonge-man-met-blonde-gordijnenkapsel-high.png?enable-io=true&crop=1.0608%3A1&width=800",
-      "url": "https://www.coldcasezaken.nl/robert-van-den-berg",
       "status": "",
       "active": true
     }
