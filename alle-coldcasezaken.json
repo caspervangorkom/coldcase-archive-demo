@@ -61,15 +61,15 @@
       "active": false
     },
     {
-      "id": "template-overige-04",
-      "name": "Coldcase voorbeeld 2000",
-      "place": "Den Haag",
-      "year": 2000,
-      "category": "Overige",
-      "image": "",
-      "url": "https://www.coldcasezaken.nl/voorbeeld-dossier",
+      "id": "henny-maas",
+      "name": "De cold case vermissing van Henny Maas - Geldrop 1975",
+      "place": "Geldrop",
+      "year": 1975,
+      "category": "Vermissing",
+      "image": "https://primary.jwwb.nl/public/t/l/i/temp-bqjoudxtrdpcquxbogqx/images-1-high-wnzc4q.jpg",
+      "url": "https://www.coldcasezaken.nl/henny-maas",
       "status": "",
-      "active": false
+      "active": true
     },
     {
       "id": "kris-kremers-lisanne-froon",
