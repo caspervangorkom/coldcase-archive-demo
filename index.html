@@ -171,8 +171,8 @@
    <select id="cc-sort" class="sort" aria-label="Sorteer dossiers">
     <option value="year-desc">Jaar van de zaak: nieuwste eerst</option>
     <option value="year-asc">Jaar van de zaak: oudste eerst</option>
-    <option value="added-desc">Datum toegevoegd: nieuwste eerst</option>
-    <option value="added-asc">Datum toegevoegd: oudste eerst</option>
+    <option value="added-desc">Recent toegevoegd – nieuwste eerst</option>
+    <option value="added-asc">Recent toegevoegd – oudste eerst</option>
     <option value="name-asc">Naam A–Z</option>
     <option value="name-desc">Naam Z–A</option>
    </select>
@@ -747,13 +747,8 @@ function renderCards(){
   return !Number.isNaN(date.getTime())&&date.toISOString().slice(0,10)===value?value:"";
  };
  const compareAdded=(a,b)=>{
-  const da=validISODate(a.addedAt);
-  const db=validISODate(b.addedAt);
-  if(!da&&!db) return compareYear(a,b)||compareName(a,b);
-  if(!da) return 1;
-  if(!db) return -1;
-  return da.localeCompare(db);
- };
+  return cases.indexOf(a)-cases.indexOf(b);
+};
  list.sort((a,b)=>{
   if(s==="year-asc") return compareYear(a,b)||compareName(a,b);
   if(s==="year-desc") return compareYear(b,a)||compareName(a,b);
