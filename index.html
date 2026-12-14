@@ -752,8 +752,8 @@ function renderCards(){
  list.sort((a,b)=>{
   if(s==="year-asc") return compareYear(a,b)||compareName(a,b);
   if(s==="year-desc") return compareYear(b,a)||compareName(a,b);
-  if(s==="added-asc") return compareAdded(a,b)||compareYear(a,b)||compareName(a,b);
-  if(s==="added-desc") return compareAdded(b,a)||compareYear(a,b)||compareName(a,b);
+  if(s==="added-asc") return compareAdded(b,a)||compareYear(a,b)||compareName(a,b);
+  if(s==="added-desc") return compareAdded(a,b)||compareYear(a,b)||compareName(a,b);
   if(s==="name-desc") return compareName(b,a)||compareYear(a,b);
   return compareName(a,b)||compareYear(a,b);
  });
